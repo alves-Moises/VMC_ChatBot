@@ -1,6 +1,7 @@
 import {connectToWhatsApp} from "./ClientStart.js"
 import chalk from "chalk"
 import { buildApp } from "./app.js"
+
 const StartServer = async () => {
     console.log(chalk.yellow("Starting server.."))
     const app = buildApp()
@@ -21,7 +22,7 @@ const StartServer = async () => {
     )
 
     console.log(chalk.yellow("Connecting chatbot.."))
-    await connectToWhatsApp()
+    const bot = await connectToWhatsApp()
 
 }
 
