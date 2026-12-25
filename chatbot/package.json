@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node index.js"
+    "start": "node --watch ./src/server.js"
   },
   "keywords": [],
   "author": "",
@@ -15,6 +15,8 @@
     "@hapi/boom": "^10.0.1",
     "@whiskeysockets/baileys": "^7.2.4",
     "baileys": "^7.2.4",
+    "chalk": "^4.1.2",
+    "fastify": "^5.12.10",
     "qrcode-terminal": "^0.12.0"
   }
 }
