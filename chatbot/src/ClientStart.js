@@ -1,6 +1,7 @@
 import makeWASocket, { DisconnectReason, useMultiFileAuthState } from '@whiskeysockets/baileys'
 // import { Boom } from '@hapi/boom'
 import qrcode from 'qrcode-terminal'
+import chalk from 'chalk'
 
 export async function connectToWhatsApp() {
     const { state, saveCreds } = await useMultiFileAuthState('auth')
@@ -18,12 +19,12 @@ export async function connectToWhatsApp() {
 
             const shouldReconnect =
                 (lastDisconnect?.error)?.output?.statusCode !== DisconnectReason.loggedOut
-            console.log('connection closed due to', lastDisconnect?.error, ', reconnecting:', shouldReconnect)
+            console.log(chalk.red('connection closed due to', lastDisconnect?.error, ', reconnecting:', shouldReconnect))
             if (shouldReconnect) {
                 connectToWhatsApp()
             }
         } else if (connection === 'open') {
-            console.log('opened connection')
+            console.log(chalk.green('opened connection'))
         }
     })
 
@@ -40,6 +41,8 @@ export async function connectToWhatsApp() {
 
     // Save credentials whenever they are updated
     sock.ev.on('creds.update', saveCreds)
+
+    return sock
 }
 
 
