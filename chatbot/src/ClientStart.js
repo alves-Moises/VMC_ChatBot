@@ -18,8 +18,19 @@ export async function connectToWhatsApp() {
         if (connection === 'close') {
 
             const shouldReconnect =
-                (lastDisconnect?.error)?.output?.statusCode !== DisconnectReason.loggedOut
-            console.log(chalk.red('connection closed due to', lastDisconnect?.error, ', reconnecting:', shouldReconnect))
+                (lastDisconnect?.error)
+                ?.output
+                ?.statusCode !== DisconnectReason.loggedOut
+                
+            console.log(
+                chalk.red(
+                    'connection closed due to', 
+                    lastDisconnect?.error, 
+                    ', reconnecting:',
+                    shouldReconnect
+                )
+            )
+            
             if (shouldReconnect) {
                 connectToWhatsApp()
             }
