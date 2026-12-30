@@ -21,9 +21,10 @@ const StartServer = async () => {
         }
     )
 
-    console.log(chalk.yellow("Connecting chatbot.."))
-    const bot = await connectToWhatsApp()
-
+    
 }
 
 StartServer()
+
+console.log(chalk.yellow("Connecting chatbot.."))
+export const sock = await connectToWhatsApp()
