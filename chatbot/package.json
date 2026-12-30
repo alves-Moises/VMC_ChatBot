@@ -12,6 +12,7 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@fastify/cors": "^11.4.3",
     "@hapi/boom": "^10.0.1",
     "@whiskeysockets/baileys": "^7.2.4",
     "baileys": "^7.2.4",
