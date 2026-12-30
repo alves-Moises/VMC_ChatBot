@@ -1,4 +1,7 @@
-import makeWASocket, { DisconnectReason, useMultiFileAuthState } from '@whiskeysockets/baileys'
+import makeWASocket, { 
+    DisconnectReason, 
+    useMultiFileAuthState 
+} from '@whiskeysockets/baileys'
 // import { Boom } from '@hapi/boom'
 import qrcode from 'qrcode-terminal'
 import chalk from 'chalk'
@@ -43,16 +46,15 @@ export async function connectToWhatsApp() {
         if (event.type !== 'notify') return
         for (const m of event.messages) {
             if (m.key.fromMe) continue
-            console.log(JSON.stringify(m, undefined, 2))
+            // console.log(JSON.stringify(m, undefined, 2))
 
             console.log('replying to', m.key.remoteJid)
-            await sock.sendMessage(m.key.remoteJid, { text: 'Hello from Baileys!' })
         }
     })
 
     // Save credentials whenever they are updated
     sock.ev.on('creds.update', saveCreds)
-
+    
     return sock
 }
 
