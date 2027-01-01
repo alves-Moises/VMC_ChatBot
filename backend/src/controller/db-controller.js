@@ -1,4 +1,9 @@
-import { createMessage } from "../models/message-model.js"
+import { createMessage, getAllMessages, putMessage } from "../models/message-model.js"
+
+export async function getMessages(req, res){
+    const data = await getAllMessages()
+    res.code(200).send(data)
+}
 
 export async function postMessage(req, res){
     const { 
