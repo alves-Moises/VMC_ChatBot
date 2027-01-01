@@ -9,6 +9,14 @@ export const createMessage = async (message) => {
 
 }
 
+export const getAllMessages = async () => {
+    const query = `
+        SELECT * FROM messages;
+    `
+    const [ data ] = await db.query(query)
+    return data
+}
+
 export const putMessage = async (id, data) => {
     const {
         name, 
