@@ -8,3 +8,18 @@ export const createMessage = async (message) => {
     return await db.query(query)
 
 }
+
+export const putMessage = async (id, data) => {
+    const {
+        name, 
+        content
+    } = data
+
+    const query =
+        "UPDATE `messages` " +
+        "SET `name` = ?, `content` = ?" +
+        "WHERE id = ?"
+    
+
+    return await db.query(query, [name, content, id])
+}
