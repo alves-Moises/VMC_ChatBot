@@ -14,3 +14,21 @@ export async function postMessage(req, res){
     )
     await res.code(201).send(response)
 }
+
+export async function updateMessage(req, res){
+    const id = req.params.id 
+    const { 
+        name, 
+        content
+    } = req.body
+
+    const response = await putMessage(
+        id, 
+        {
+            name: name,
+            content: content
+        }
+    )
+    res.code(200).send(response)
+
+}
