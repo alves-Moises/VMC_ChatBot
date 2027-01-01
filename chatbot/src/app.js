@@ -3,7 +3,7 @@ import cors from '@fastify/cors'
 
 import { routes } from "./routes/routes.js"
 
-export const buildApp = () =>{
+export const buildApp = () => {
     const app = Fastify({logger: true})
 
     app.register(
