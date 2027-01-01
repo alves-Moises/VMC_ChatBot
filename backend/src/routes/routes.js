@@ -12,7 +12,7 @@ export async function defaultRoutes(app){
                 )
         }
     )
-    //TODO: FIX IT!
+
     app.register(
         botRoutes,
         {
